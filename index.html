@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 34 - JavaScript Objects</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #2980b9; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 34: Object Definitions, Properties, Methods</h1>
+    
+    <h2>1. Creating Objects</h2>
+    <div class="demo">
+        <div class="code">// Object literal (most common)
+const person = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30,
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+    }
+};
+
+// Using new Object()
+const car = new Object();
+car.brand = "Toyota";
+car.model = "Camry";
+car.year = 2023;
+
+// Constructor function
+function Person(first, last, age) {
+    this.firstName = first;
+    this.lastName = last;
+    this.age = age;
+    this.fullName = function() {
+        return this.firstName + " " + this.lastName;
+    };
+}
+const person2 = new Person("Jane", "Smith", 25);</div>
+    </div>
+    
+    <h2>2. Object Properties</h2>
+    <div class="demo">
+        <div class="code">const person = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30
+};
+
+// Accessing properties
+person.firstName; // "John"
+person["lastName"]; // "Doe"
+
+// Modifying properties
+person.age = 31;
+
+// Adding properties
+person.email = "john@email.com";
+
+// Deleting properties
+delete person.age;
+
+// Check if property exists
+"firstName" in person; // true
+person.hasOwnProperty("email"); // true</div>
+        <button onclick="objectPropsDemo()">Run Demo</button>
+        <p id="props-result"></p>
+    </div>
+    
+    <h2>3. Object Methods</h2>
+    <div class="demo">
+        <div class="code">const person = {
+    firstName: "John",
+    lastName: "Doe",
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+    }
+};
+
+// Adding a method after creation
+person.greet = function() {
+    return "Hello, " + this.fullName() + "!";
+};
+
+// Method using ES6 shorthand
+const student = {
+    name: "Alice",
+    grade: "A",
+    getInfo() {
+        return this.name + " - Grade: " + this.grade;
+    }
+};</div>
+        <button onclick="objectMethodsDemo()">Run Demo</button>
+        <p id="methods-result"></p>
+    </div>
+    
+    <h2>4. Object Traversal</h2>
+    <div class="demo">
+        <div class="code">const person = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30
+};
+
+// for...in loop
+for (let key in person) {
+    console.log(key + ": " + person[key]);
+}
+
+// Object.keys()
+Object.keys(person); // ["firstName", "lastName", "age"]
+
+// Object.values()
+Object.values(person); // ["John", "Doe", 30]
+
+// Object.entries()
+Object.entries(person); 
+// [["firstName", "John"], ["lastName", "Doe"], ["age", 30]]</div>
+        <button onclick="traverseDemo()">Run Demo</button>
+        <p id="traverse-result"></p>
+    </div>
+    
+    <h2>5. Object Prototype</h2>
+    <div class="demo">
+        <div class="code">// Prototype chain
+function Person(name) {
+    this.name = name;
+}
+
+Person.prototype.greet = function() {
+    return "Hello, " + this.name + "!";
+};
+
+const john = new Person("John");
+john.greet(); // "Hello, John!"
+
+// Check prototype
+john.__proto__ === Person.prototype; // true
+Object.getPrototypeOf(john) === Person.prototype; // true</div>
+        <button onclick="prototypeDemo()">Run Demo</button>
+        <p id="prototype-result"></p>
+    </div>
+    
+    <script>
+        function objectPropsDemo() {
+            const person = {
+                firstName: "John",
+                lastName: "Doe",
+                age: 30
+            };
+            let result = "";
+            result += "firstName: " + person.firstName + "<br>";
+            result += "lastName: " + person["lastName"] + "<br>";
+            person.email = "john@email.com";
+            result += "Added email: " + person.email + "<br>";
+            result += "hasOwnProperty('age'): " + person.hasOwnProperty("age");
+            document.getElementById("props-result").innerHTML = result;
+        }
+        
+        function objectMethodsDemo() {
+            const person = {
+                firstName: "John",
+                lastName: "Doe",
+                fullName: function() {
+                    return this.firstName + " " + this.lastName;
+                }
+            };
+            person.greet = function() {
+                return "Hello, " + this.fullName() + "!";
+            };
+            document.getElementById("methods-result").innerHTML = 
+                "fullName(): " + person.fullName() + "<br>" +
+                "greet(): " + person.greet();
+        }
+        
+        function traverseDemo() {
+            const person = { firstName: "John", lastName: "Doe", age: 30 };
+            let result = "";
+            for (let key in person) {
+                result += key + ": " + person[key] + "<br>";
+            }
+            result += "<br>Object.keys(): " + Object.keys(person).join(", ") + "<br>";
+            result += "Object.values(): " + Object.values(person).join(", ");
+            document.getElementById("traverse-result").innerHTML = result;
+        }
+        
+        function prototypeDemo() {
+            function Person(name) {
+                this.name = name;
+            }
+            Person.prototype.greet = function() {
+                return "Hello, " + this.name + "!";
+            };
+            const john = new Person("John");
+            document.getElementById("prototype-result").innerHTML = 
+                john.greet() + "<br>" +
+                "john.__proto__ === Person.prototype: " + (john.__proto__ === Person.prototype);
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>
